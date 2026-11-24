@@ -1,0 +1,31 @@
+export const siteName = 'Little Lemon'
+export const siteTagline = 'Mediterranean kitchen & bar'
+export const siteDescription =
+  'Little Lemon is a family-owned Mediterranean restaurant serving bright, seasonal dishes made from recipes passed down for generations.'
+
+export const contact = {
+  street: '128 Lemon Grove Avenue',
+  city: 'Chicago, IL 60614',
+  phone: '(312) 555-0147',
+  phoneHref: 'tel:+13125550147',
+  email: 'hello@littlelemon.com',
+}
+
+export const hours = [
+  { days: 'Monday – Thursday', time: '11:30am – 9:30pm' },
+  { days: 'Friday – Saturday', time: '11:30am – 11:00pm' },
+  { days: 'Sunday', time: '10:00am – 9:00pm' },
+]
+
+export const navLinks = [
+  { to: '/', label: 'Home' },
+  { to: '/menu', label: 'Menu' },
+  { to: '/blog', label: 'Journal' },
+  { to: '/contact', label: 'Contact' },
+] as const
+
+/** Serve a public image through the Netlify Image CDN at a given width. */
+export function cdn(src: string, width: number) {
+  if (src.startsWith('https://')) return src
+  return `/.netlify/images?url=${encodeURIComponent(src)}&w=${width}&fm=webp&q=78`
+}

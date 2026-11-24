@@ -1,0 +1,99 @@
+@import 'tailwindcss' source('../');
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
+
+  --color-cream: #fbf6ea;
+  --color-paper: #f4ecd8;
+  --color-olive-50: #eef0e6;
+  --color-olive-200: #c9cfb4;
+  --color-olive-500: #6b7a4a;
+  --color-olive-700: #3f4a2b;
+  --color-olive-900: #262d1a;
+  --color-lemon: #f3c623;
+  --color-lemon-soft: #fbe7a1;
+  --color-terracotta: #b8562a;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 4px;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-cream);
+  color: var(--color-olive-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper grain over the whole page */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+code {
+  font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+.font-display {
+  font-variation-settings:
+    'SOFT' 100,
+    'WONK' 1;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise-1 {
+  animation-delay: 0.08s;
+}
+.rise-2 {
+  animation-delay: 0.18s;
+}
+.rise-3 {
+  animation-delay: 0.3s;
+}
+.rise-4 {
+  animation-delay: 0.45s;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .spin-slow {
+    animation: none;
+  }
+}
