@@ -34,8 +34,8 @@ export const footerLinks = [
   { href: '/contact', label: 'Contact' },
 ] as const
 
-/** Serve a public image through the Netlify Image CDN at a given width. */
-export function cdn(src: string, width: number) {
-  if (src.startsWith('https://')) return src
-  return `/.netlify/images?url=${encodeURIComponent(src)}&w=${width}&fm=webp&q=78`
+/** Return a direct relative path for a public image, leaving absolute URLs unchanged. */
+export function cdn(src: string, _width?: number) {
+  if (src.startsWith('https://') || src.startsWith('http://')) return src
+  return src.startsWith('/') ? src : `/${src}`
 }

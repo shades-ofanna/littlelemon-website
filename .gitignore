@@ -1,2 +1,7 @@
 # Local Netlify folder
 .netlify
+
+# Nitro / Vercel build output
+.nitro
+.output
+.vercel
