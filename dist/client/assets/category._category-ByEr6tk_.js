@@ -1,0 +1,1 @@
+import{S as e,o as t,r as n,s as r}from"./index-CdyMwj0D.js";import{t as i}from"./blog-posts-7H2Gf2dV.js";var a=e();function o(){let{category:e,posts:o}=t.useLoaderData();return(0,a.jsx)(i,{title:e,intro:`Stories from the Little Lemon kitchen filed under ${e}.`,posts:o,categories:n(r),selectedCategory:e})}export{o as component};

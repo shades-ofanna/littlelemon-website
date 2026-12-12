@@ -1,0 +1,1 @@
+import{S as e,r as t,s as n}from"./index-CdyMwj0D.js";import{t as r}from"./blog-posts-7H2Gf2dV.js";var i=e();function a(){return(0,i.jsx)(r,{title:`The Little Lemon Journal`,intro:`Recipes, the people behind them, and notes from the market. Pour a lemonade and stay a while.`,posts:n,categories:t(n)})}export{a as component};

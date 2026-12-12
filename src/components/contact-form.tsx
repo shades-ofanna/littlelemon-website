@@ -3,14 +3,14 @@ import { useState, type FormEvent } from 'react'
 type State = 'idle' | 'pending' | 'success' | 'error'
 
 const topics = [
-  'Table reservation',
+  'General question',
   'Private event',
   'Catering',
-  'General question',
+  'Table reservation',
 ]
 
 const field =
-  'mt-1.5 block w-full rounded-xl border border-olive-900/15 bg-white px-4 py-3 text-olive-900 placeholder:text-olive-500/70 transition focus:border-olive-700 focus:ring-2 focus:ring-lemon focus:outline-none'
+  'mt-1.5 block w-full rounded-xl border border-olive-900/15 bg-white px-4 py-3 text-base text-olive-900 placeholder:text-olive-500/70 transition focus:border-olive-700 focus:ring-2 focus:ring-lemon focus:outline-none'
 const label = 'block text-sm font-semibold text-olive-900'
 
 export function ContactForm() {
@@ -58,7 +58,7 @@ export function ContactForm() {
       onChange={() => {
         if (state === 'error' || state === 'success') setState('idle')
       }}
-      className="rounded-[2rem] bg-paper p-6 shadow-[0_1px_0_rgba(38,45,26,.08)] sm:p-10"
+      className="rounded-[2rem] bg-paper p-5 shadow-[0_1px_0_rgba(38,45,26,.08)] sm:p-10"
     >
       <input type="hidden" name="form-name" value="contact" />
       <p hidden>
@@ -69,7 +69,7 @@ export function ContactForm() {
       </p>
 
       <fieldset disabled={state === 'pending'} className="space-y-6">
-        <legend className="font-display mb-2 text-3xl font-medium text-olive-900">
+        <legend className="font-display mb-2 text-2xl font-medium text-olive-900 sm:text-3xl">
           Send us a note
         </legend>
 
@@ -85,7 +85,7 @@ export function ContactForm() {
             {topics.map((t) => (
               <label
                 key={t}
-                className="cursor-pointer rounded-full border border-olive-900/15 bg-white px-4 py-2 text-sm font-medium text-olive-700 transition has-checked:border-olive-900 has-checked:bg-olive-900 has-checked:text-cream has-focus-visible:ring-2 has-focus-visible:ring-lemon"
+                className="min-h-[40px] cursor-pointer rounded-full border border-olive-900/15 bg-white px-4 py-2 text-sm font-medium text-olive-700 transition has-checked:border-olive-900 has-checked:bg-olive-900 has-checked:text-cream has-focus-visible:ring-2 has-focus-visible:ring-lemon"
               >
                 <input
                   type="radio"
@@ -130,6 +130,7 @@ export function ContactForm() {
             <input
               name="phone"
               type="tel"
+              inputMode="tel"
               autoComplete="tel"
               maxLength={30}
               placeholder="(312) 555-0100"
@@ -151,6 +152,7 @@ export function ContactForm() {
               <input
                 name="guests"
                 type="number"
+                inputMode="numeric"
                 min={1}
                 max={60}
                 defaultValue={2}
@@ -168,18 +170,18 @@ export function ContactForm() {
             maxLength={2000}
             rows={5}
             placeholder={
-              topic === 'Table reservation'
-                ? 'Preferred time, seating, celebrations, allergies…'
+              topic === 'Catering'
+                ? 'Event date, neighborhood, dietary needs, estimated headcount…'
                 : 'Tell us a little about what you have in mind.'
             }
             className={field}
           />
         </label>
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <button
             type="submit"
-            className="rounded-full bg-olive-900 px-8 py-3.5 font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-olive-700 disabled:translate-y-0 disabled:opacity-60"
+            className="min-h-[48px] rounded-full bg-olive-900 px-8 py-3.5 font-semibold text-cream transition hover:-translate-y-0.5 hover:bg-olive-700 disabled:translate-y-0 disabled:opacity-60"
           >
             {state === 'pending' ? 'Sending…' : 'Send message'}
           </button>

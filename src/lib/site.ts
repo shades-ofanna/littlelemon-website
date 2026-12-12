@@ -18,10 +18,20 @@ export const hours = [
 ]
 
 export const navLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/menu', label: 'Menu' },
-  { to: '/blog', label: 'Journal' },
-  { to: '/contact', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/menu', label: 'Menu' },
+  { href: '/blog', label: 'Journal' },
+  { href: '/booking', label: 'Reservations' },
+  { href: '/contact', label: 'Contact' },
+] as const
+
+export const footerLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/menu', label: 'Menu' },
+  { href: '/cart', label: 'Cart' },
+  { href: '/blog', label: 'Journal' },
+  { href: '/booking', label: 'Book a table' },
+  { href: '/contact', label: 'Contact' },
 ] as const
 
 /** Serve a public image through the Netlify Image CDN at a given width. */

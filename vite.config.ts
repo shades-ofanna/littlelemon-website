@@ -10,7 +10,7 @@ const config = defineConfig({
   plugins: [
     contentCollections(),
     tailwindcss(),
-    netlify(),
+    netlify({ dev: { edgeFunctions: { enabled: false } } }),
     tanstackStart(),
     viteReact(),
   ],
