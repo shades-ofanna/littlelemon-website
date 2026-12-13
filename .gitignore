@@ -5,3 +5,9 @@
 .nitro
 .output
 .vercel
+
+node_modules
+.vercel
+.netlify
+dist
+.output
